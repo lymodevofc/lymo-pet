@@ -1,0 +1,39 @@
+.presets {
+  display: flex;
+  gap: 6px;
+  margin: -4px 0 10px;
+}
+
+.presets button {
+  flex: 1 1 0;
+  padding: 4px 0;
+  font-size: 11px;
+}
+
+.preview-line {
+  min-height: 18px;
+  margin-bottom: 12px;
+  padding: 5px 8px;
+  background: #1b1d20;
+  border-left: 3px solid #3a3f45;
+  color: #8d8b81;
+  font-size: 11px;
+}
+
+.preview-line.ok {
+  border-left-color: #ffd63b;
+  color: #e8e6df;
+}
+
+.preview-line.bad {
+  border-left-color: #d0524e;
+  color: #d99b98;
+}
+
+.section-title {
+  margin: 4px 0 6px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8d8b81;
+}

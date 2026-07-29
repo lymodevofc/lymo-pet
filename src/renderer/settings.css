@@ -1,0 +1,106 @@
+body {
+  margin: 0;
+  padding: 18px 20px;
+  background: #1d1f21;
+  color: #e8e6df;
+  font: 13px/1.5 "Segoe UI", system-ui, sans-serif;
+  user-select: none;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffd63b;
+}
+
+h2 {
+  margin: 20px 0 10px;
+  padding-top: 12px;
+  border-top: 1px solid #33383d;
+  font-size: 11px;
+  font-weight: normal;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8d8b81;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 96px 1fr 58px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.row.select,
+.row.text { grid-template-columns: 96px 1fr; }
+
+input[type="text"] {
+  padding: 5px 7px;
+  background: #101214;
+  color: #e8e6df;
+  border: 1px solid #4a4f53;
+  border-radius: 3px;
+  font: inherit;
+  user-select: text;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: #ffd63b;
+}
+
+/* An incomplete or impossible date, held back until it makes sense. */
+input[type="text"].bad { border-color: #d0524e; }
+
+select {
+  padding: 5px 6px;
+  background: #2f3336;
+  color: #e8e6df;
+  border: 1px solid #4a4f53;
+  border-radius: 3px;
+  font: inherit;
+}
+
+.row output {
+  text-align: right;
+  color: #b9b4a4;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #ffd63b;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.check input { accent-color: #ffd63b; }
+
+.hint {
+  margin: 16px 0;
+  padding: 10px 12px;
+  background: #26292c;
+  border-left: 3px solid #ffd63b;
+  color: #b9b4a4;
+  font-size: 12px;
+}
+
+button {
+  padding: 7px 12px;
+  background: #2f3336;
+  color: #e8e6df;
+  border: 1px solid #4a4f53;
+  border-radius: 3px;
+  cursor: pointer;
+  font: inherit;
+}
+
+button:hover { background: #3a3f43; }

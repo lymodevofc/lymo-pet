@@ -1,0 +1,64 @@
+/* The preview pen: a dim checker of a floor for the character to stand on. */
+.stage {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 176px;
+  background:
+    repeating-linear-gradient(45deg, #1b1d20 0 6px, #191b1e 6px 12px);
+  border-bottom: 3px solid #3a3f45;
+}
+
+#preview {
+  width: 168px;
+  height: 168px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.stage-label {
+  position: absolute;
+  left: 8px;
+  bottom: 6px;
+  color: #8d8b81;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ----------------------------------------------------------------- slots */
+
+.slot { margin-bottom: 12px; }
+
+.slot h2 {
+  margin: 0 0 6px;
+  font-size: 10px;
+  font-weight: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8d8b81;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.options button {
+  padding: 6px 4px;
+  font-size: 11px;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.options button.on {
+  background: #ffd63b;
+  border-color: #ffd63b;
+  color: #1b1d20;
+}
+
+.options button.on:hover { background: #ffe37a; }

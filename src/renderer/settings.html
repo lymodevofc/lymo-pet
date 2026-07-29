@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; style-src 'self'; script-src 'self'" />
+  <title>LymoPet Settings</title>
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <h1>LymoPet</h1>
+
+  <!-- Options are filled in from the character registry. -->
+  <label class="row select">
+    <span>Character</span>
+    <select id="character"></select>
+  </label>
+
+  <label class="row text">
+    <span>Name</span>
+    <input type="text" id="petName" maxlength="24" placeholder="Lymo" />
+  </label>
+
+  <label class="row">
+    <span>Size</span>
+    <input type="range" id="scale" min="1" max="4" step="1" />
+    <output id="scaleOut"></output>
+  </label>
+
+  <label class="row">
+    <span>Speed</span>
+    <input type="range" id="speed" min="0.5" max="2" step="0.1" />
+    <output id="speedOut"></output>
+  </label>
+
+  <label class="row">
+    <span>Sleep after</span>
+    <input type="range" id="sleepAfterMinutes" min="0.5" max="30" step="0.5" />
+    <output id="sleepAfterMinutesOut"></output>
+  </label>
+
+  <label class="check">
+    <input type="checkbox" id="clipboardEnabled" />
+    <span>Catch clipboard items</span>
+  </label>
+
+  <label class="check">
+    <input type="checkbox" id="climbEnabled" />
+    <span>Climb screen edges</span>
+  </label>
+
+  <label class="check">
+    <input type="checkbox" id="jumpEnabled" />
+    <span>Random jumps</span>
+  </label>
+
+  <label class="check">
+    <input type="checkbox" id="shadowEnabled" />
+    <span>Drop shadow</span>
+  </label>
+
+  <label class="check">
+    <input type="checkbox" id="windowWalkEnabled" />
+    <span>Walk on application windows</span>
+  </label>
+
+  <h2>Chatter</h2>
+
+  <label class="check">
+    <input type="checkbox" id="speechEnabled" />
+    <span>Say things when idle</span>
+  </label>
+
+  <label class="row">
+    <span>Say something</span>
+    <input type="range" id="speechEveryMinutes" min="1" max="30" step="1" />
+    <output id="speechEveryMinutesOut"></output>
+  </label>
+
+  <h2>Pomodoro</h2>
+
+  <label class="row">
+    <span>Work</span>
+    <input type="range" id="workMinutes" min="5" max="90" step="5" />
+    <output id="workMinutesOut"></output>
+  </label>
+
+  <label class="row">
+    <span>Break</span>
+    <input type="range" id="breakMinutes" min="1" max="30" step="1" />
+    <output id="breakMinutesOut"></output>
+  </label>
+
+  <label class="check">
+    <input type="checkbox" id="pomodoroLoop" />
+    <span>Start the next session automatically</span>
+  </label>
+
+  <h2>Health</h2>
+
+  <label class="check">
+    <input type="checkbox" id="waterEnabled" />
+    <span>Water reminders</span>
+  </label>
+
+  <label class="row">
+    <span>Every</span>
+    <input type="range" id="waterEveryMinutes" min="15" max="240" step="15" />
+    <output id="waterEveryMinutesOut"></output>
+  </label>
+
+  <label class="check">
+    <input type="checkbox" id="postureEnabled" />
+    <span>Break &amp; posture reminders</span>
+  </label>
+
+  <label class="row">
+    <span>After</span>
+    <input type="range" id="postureAfterMinutes" min="15" max="120" step="5" />
+    <output id="postureAfterMinutesOut"></output>
+  </label>
+
+  <label class="row">
+    <span>Idle resets</span>
+    <input type="range" id="postureIdleResetMinutes" min="1" max="30" step="1" />
+    <output id="postureIdleResetMinutesOut"></output>
+  </label>
+
+  <h2>Special days</h2>
+
+  <label class="row text">
+    <span>Birthday</span>
+    <input type="text" id="birthday" maxlength="5" placeholder="MM-DD" />
+  </label>
+
+  <p class="hint">
+    Right-click the pet for timers, reminders, clipboard history, accessories,
+    mood and games. Click it for a happy reaction, drag it anywhere, and click
+    it again while it holds something to see what it caught.
+  </p>
+
+  <button id="reset">Reset to defaults</button>
+
+  <!-- Same registry the pet window uses, so the list stays in one place. -->
+  <script src="sprite.js"></script>
+  <script src="accessories.js"></script>
+  <script src="characters/lemon.js"></script>
+  <script src="characters/strawberry.js"></script>
+  <script src="characters/quadruped.js"></script>
+  <script src="characters/cat.js"></script>
+  <script src="characters/dog.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'" />
+  <title>LymoPet</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="stage">
+    <!-- Sits on the surface below the pet, so it stays put when the pet leaps. -->
+    <div id="shadow"><canvas id="shadow-canvas"></canvas></div>
+
+    <div id="pet"><canvas id="canvas"></canvas></div>
+
+    <!-- Clipboard preview -->
+    <div id="bubble"></div>
+
+    <!-- Chatter and reminders -->
+    <div id="speech"><span id="speech-text"></span></div>
+
+    <!-- Pomodoro readout, sits just above the pet -->
+    <div id="progress">
+      <div class="pg-row">
+        <span id="pg-mode"></span>
+        <span id="pg-time"></span>
+      </div>
+      <div class="pg-bar"><div id="pg-fill"></div></div>
+    </div>
+  </div>
+
+  <script src="sprite.js"></script>
+  <script src="accessories.js"></script>
+  <script src="characters/lemon.js"></script>
+  <script src="characters/strawberry.js"></script>
+  <script src="characters/quadruped.js"></script>
+  <script src="characters/cat.js"></script>
+  <script src="characters/dog.js"></script>
+  <script src="phrases.js"></script>
+  <script src="holidays.js"></script>
+  <script src="mood.js"></script>
+  <script src="menu.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

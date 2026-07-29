@@ -1,0 +1,70 @@
+.arena {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 14px 10px;
+  background: repeating-linear-gradient(45deg, #1b1d20 0 6px, #191b1e 6px 12px);
+  border-bottom: 3px solid #3a3f45;
+}
+
+.side { text-align: center; }
+
+.who {
+  margin-bottom: 6px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8d8b81;
+}
+
+.pick {
+  width: 72px;
+  height: 72px;
+  background: #101214;
+  border: 2px solid #3a3f45;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.versus {
+  min-width: 62px;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8d8b81;
+}
+
+.versus.win { color: #6fc98a; }
+.versus.lose { color: #d0524e; }
+.versus.draw { color: #ffd63b; }
+
+/* ------------------------------------------------------------- choices */
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.choices button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 4px;
+}
+
+.choices canvas {
+  width: 40px;
+  height: 40px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Dimmed while the pet is "deciding", so a second click is obviously ignored. */
+.choices.thinking button {
+  opacity: 0.45;
+  cursor: default;
+}

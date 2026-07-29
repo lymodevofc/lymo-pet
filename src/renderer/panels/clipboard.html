@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'" />
+  <title>Clipboard History</title>
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <div class="titlebar">
+    <h1>Clipboard History</h1>
+    <button class="close" id="close" title="Close">&times;</button>
+  </div>
+
+  <div class="body" id="list"></div>
+
+  <div class="footer">
+    <span class="hint">Click an entry to copy it back.</span>
+    <button id="clear">Clear</button>
+  </div>
+
+  <script src="clipboard.js"></script>
+</body>
+</html>

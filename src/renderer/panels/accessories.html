@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'" />
+  <title>Accessories</title>
+  <link rel="stylesheet" href="panel.css" />
+  <link rel="stylesheet" href="accessories.css" />
+</head>
+<body>
+  <div class="titlebar">
+    <h1>Accessories</h1>
+    <button class="close" id="close" title="Close">&times;</button>
+  </div>
+
+  <div class="stage">
+    <canvas id="preview"></canvas>
+    <div class="stage-label" id="who"></div>
+  </div>
+
+  <div class="body" id="slots"></div>
+
+  <div class="footer">
+    <span class="hint">Mix and match all three slots.</span>
+    <button id="clear">Take all off</button>
+  </div>
+
+  <script src="../sprite.js"></script>
+  <script src="../accessories.js"></script>
+  <script src="../characters/lemon.js"></script>
+  <script src="../characters/strawberry.js"></script>
+  <script src="../characters/quadruped.js"></script>
+  <script src="../characters/cat.js"></script>
+  <script src="../characters/dog.js"></script>
+  <script src="accessories.js"></script>
+</body>
+</html>

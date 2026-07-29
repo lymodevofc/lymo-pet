@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; style-src 'self'; script-src 'self'" />
+  <title>Set Reminder</title>
+  <link rel="stylesheet" href="panel.css" />
+  <link rel="stylesheet" href="reminder.css" />
+</head>
+<body>
+  <div class="titlebar">
+    <h1>Set Reminder</h1>
+    <button class="close" id="close" title="Close">&times;</button>
+  </div>
+
+  <div class="body">
+    <label class="field">
+      <span>Remind me to</span>
+      <input type="text" id="text" maxlength="200" placeholder="stand up and stretch" />
+    </label>
+
+    <label class="field">
+      <span>When</span>
+      <input type="text" id="when" placeholder="10 minutes" />
+    </label>
+
+    <div class="presets">
+      <button data-when="5 minutes">5m</button>
+      <button data-when="15 minutes">15m</button>
+      <button data-when="30 minutes">30m</button>
+      <button data-when="1 hour">1h</button>
+    </div>
+
+    <div id="preview" class="preview-line">&nbsp;</div>
+
+    <div id="active"></div>
+  </div>
+
+  <div class="footer">
+    <span class="hint">e.g. "20 min", "1h30m", "14:30", "9pm"</span>
+    <button id="add" class="primary" disabled>Set</button>
+  </div>
+
+  <script src="../phrases.js"></script>
+  <script src="reminder.js"></script>
+</body>
+</html>

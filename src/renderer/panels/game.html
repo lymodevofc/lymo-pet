@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; style-src 'self'; script-src 'self'" />
+  <title>Play a Game</title>
+  <link rel="stylesheet" href="panel.css" />
+  <link rel="stylesheet" href="game.css" />
+</head>
+<body>
+  <div class="titlebar">
+    <h1>Rock Paper Scissors</h1>
+    <button class="close" id="close" title="Close">&times;</button>
+  </div>
+
+  <div class="arena">
+    <div class="side">
+      <div class="who">You</div>
+      <canvas class="pick" id="you" width="12" height="12"></canvas>
+    </div>
+    <div class="versus" id="verdict">?</div>
+    <div class="side">
+      <div class="who">Pet</div>
+      <canvas class="pick" id="them" width="12" height="12"></canvas>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="choices" id="choices"></div>
+  </div>
+
+  <div class="footer">
+    <span class="hint" id="score">0W · 0L · 0D</span>
+    <button id="reset">Reset score</button>
+  </div>
+
+  <script src="../phrases.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

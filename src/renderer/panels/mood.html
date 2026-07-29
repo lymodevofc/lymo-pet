@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; style-src 'self'; script-src 'self'" />
+  <title>Mood</title>
+  <link rel="stylesheet" href="panel.css" />
+  <link rel="stylesheet" href="mood.css" />
+</head>
+<body>
+  <div class="titlebar">
+    <h1>Mood</h1>
+    <button class="close" id="close" title="Close">&times;</button>
+  </div>
+
+  <div class="summary">
+    <div class="face" id="label">Content</div>
+    <div class="who" id="who">Lymo</div>
+  </div>
+
+  <div class="body">
+    <div class="stat" data-key="happiness">
+      <div class="stat-head"><span>Happiness</span><span class="val"></span></div>
+      <div class="meter"><div class="fill"></div></div>
+      <div class="note">Rises when you click and play with them.</div>
+    </div>
+
+    <div class="stat" data-key="energy">
+      <div class="stat-head"><span>Energy</span><span class="val"></span></div>
+      <div class="meter"><div class="fill"></div></div>
+      <div class="note">Drains while active, restored by sleeping.</div>
+    </div>
+
+    <div class="stat" data-key="boredom">
+      <div class="stat-head"><span>Boredom</span><span class="val"></span></div>
+      <div class="meter"><div class="fill"></div></div>
+      <div class="note">Climbs when nothing is happening.</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="hint">Updates live.</span>
+  </div>
+
+  <!-- The shared stats module, so the summary word is computed in one place. -->
+  <script src="../mood.js"></script>
+  <script src="mood-panel.js"></script>
+</body>
+</html>

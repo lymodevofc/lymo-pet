@@ -1,0 +1,225 @@
+/*
+ * panel.css - shared chrome for the little frameless tool windows.
+ *
+ * Same dark palette and hard edges as the pet's context menu, so the
+ * clipboard list, the reminder composer, the accessory picker and the game
+ * all read as parts of the same thing.
+ */
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #16181a;
+  color: #e8e6df;
+  font: 12px/1.5 "Consolas", "Courier New", monospace;
+  user-select: none;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  border: 3px solid #3a3f45;
+  box-sizing: border-box;
+}
+
+/* ------------------------------------------------------------- title bar */
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 0 0 auto;
+  padding: 7px 8px 7px 11px;
+  background: #1b1d20;
+  border-bottom: 3px solid #3a3f45;
+  /* The window has no frame of its own, so this is the drag handle. */
+  -webkit-app-region: drag;
+}
+
+.titlebar h1 {
+  margin: 0;
+  font-size: 11px;
+  font-weight: normal;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffd63b;
+}
+
+.close {
+  -webkit-app-region: no-drag;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  background: #2f3336;
+  color: #e8e6df;
+  border: 1px solid #4a4f53;
+  font: 12px/1 "Consolas", monospace;
+  cursor: pointer;
+}
+
+.close:hover { background: #d0524e; border-color: #d0524e; color: #fff; }
+
+/* ---------------------------------------------------------------- layout */
+
+.body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 10px 11px;
+}
+
+.footer {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  background: #1b1d20;
+  border-top: 3px solid #3a3f45;
+}
+
+.hint {
+  color: #8d8b81;
+  font-size: 11px;
+}
+
+.empty {
+  padding: 28px 10px;
+  text-align: center;
+  color: #8d8b81;
+}
+
+/* Chunky, square scrollbar to match everything else. */
+.body::-webkit-scrollbar { width: 10px; }
+.body::-webkit-scrollbar-track { background: #16181a; }
+.body::-webkit-scrollbar-thumb { background: #3a3f45; border: 2px solid #16181a; }
+.body::-webkit-scrollbar-thumb:hover { background: #4f565e; }
+
+/* --------------------------------------------------------------- controls */
+
+button {
+  padding: 6px 11px;
+  background: #2f3336;
+  color: #e8e6df;
+  border: 1px solid #4a4f53;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) { background: #3a3f43; }
+
+button:disabled { opacity: 0.4; cursor: default; }
+
+button.primary {
+  background: #ffd63b;
+  border-color: #ffd63b;
+  color: #1b1d20;
+}
+
+button.primary:hover:not(:disabled) { background: #ffe37a; }
+
+input[type="text"],
+select {
+  width: 100%;
+  padding: 6px 7px;
+  background: #101214;
+  color: #e8e6df;
+  border: 1px solid #4a4f53;
+  font: inherit;
+  box-sizing: border-box;
+  user-select: text;
+}
+
+input[type="text"]:focus,
+select:focus {
+  outline: none;
+  border-color: #ffd63b;
+}
+
+label.field {
+  display: block;
+  margin-bottom: 10px;
+}
+
+label.field > span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8d8b81;
+}
+
+/* --------------------------------------------------------------- entries */
+
+/* Shared look for the clipboard rows and the reminder rows. */
+.entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 7px 8px;
+  margin-bottom: 6px;
+  background: #1b1d20;
+  border: 1px solid #33383d;
+}
+
+.entry.clickable { cursor: pointer; }
+.entry.clickable:hover { border-color: #ffd63b; background: #23262a; }
+
+.entry .kind {
+  flex: 0 0 auto;
+  padding: 1px 4px;
+  background: #2f3336;
+  color: #ffd63b;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.entry .main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.entry .preview {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.entry .meta {
+  margin-top: 3px;
+  color: #8d8b81;
+  font-size: 10px;
+}
+
+.entry img {
+  display: block;
+  max-width: 100%;
+  max-height: 64px;
+  margin-top: 3px;
+  border: 1px solid #4a4f53;
+}
+
+.entry .kill {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid #3a3f45;
+  color: #8d8b81;
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.entry .kill:hover { background: #d0524e; border-color: #d0524e; color: #fff; }
+
+/* A short flash of confirmation when a row does something. */
+.entry.flash { border-color: #6fc98a; background: #1e2a22; }

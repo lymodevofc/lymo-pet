@@ -1,0 +1,324 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+  cursor: default;
+}
+
+/* The whole overlay is inert; only the pet and its bubble take the mouse. */
+#stage {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+#pet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 96px;
+  height: 96px;
+  pointer-events: auto;
+  cursor: grab;
+  will-change: transform;
+}
+
+#pet.hover { cursor: grab; }
+#pet:active { cursor: grabbing; }
+
+/*
+ * The shadow is positioned independently of the sprite: it belongs to the
+ * surface underneath, which is a different place entirely once the pet is
+ * airborne or halfway up a screen edge.
+ */
+#shadow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+#shadow canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+#canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  /* Hard pixel edges - no smoothing anywhere. */
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  -ms-interpolation-mode: nearest-neighbor;
+}
+
+/* ------------------------------------------------------ clipboard preview */
+
+#bubble {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+  max-width: 280px;
+  padding: 6px 8px;
+  pointer-events: none;
+  background: #fffbe8;
+  color: #3a2a0c;
+  border: 3px solid #5c3e0c;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+  font: 12px/1.35 "Consolas", "Courier New", monospace;
+  will-change: transform;
+}
+
+#bubble.show { display: block; }
+
+.bubble-title {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8a6a1e;
+  margin-bottom: 4px;
+}
+
+.bubble-head {
+  margin-bottom: 3px;
+  font-weight: bold;
+  word-break: break-word;
+}
+
+.bubble-text {
+  max-height: 96px;
+  overflow: hidden;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+#bubble img {
+  display: block;
+  max-width: 240px;
+  max-height: 120px;
+  image-rendering: auto;
+  border: 2px solid #d8c58a;
+}
+
+/* --------------------------------------------------------- speech bubble */
+
+/*
+ * Chatter and reminders. Hidden with visibility as well as opacity so a faded
+ * bubble cannot swallow a click, and the visibility switch is delayed by the
+ * length of the fade so the fade-out is actually seen.
+ */
+#speech {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: 230px;
+  padding: 6px 9px;
+  background: #fffbe8;
+  color: #3a2a0c;
+  border: 3px solid #5c3e0c;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+  font: 12px/1.35 "Consolas", "Courier New", monospace;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s linear, visibility 0s linear 0.22s;
+  will-change: transform, opacity;
+}
+
+#speech.show {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.22s linear, visibility 0s linear 0s;
+}
+
+/* A fired reminder: warmer, wider, and waiting to be clicked away. */
+#speech.sticky {
+  max-width: 320px;
+  background: #fff3cf;
+  border-color: #a8700c;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/*
+ * The tail, built from two stacked blocks rather than a CSS triangle so its
+ * edges stay as hard as the sprite's. --tail-x is moved by the renderer to
+ * keep it pointing at the pet when the bubble is nudged away from a screen
+ * edge. Each step reaches 3px up into the bubble to hide the border behind it.
+ */
+#speech::before,
+#speech::after {
+  content: "";
+  position: absolute;
+  background: #fffbe8;
+  box-sizing: content-box;
+}
+
+#speech::before {
+  left: calc(var(--tail-x, 20px) - 7px);
+  bottom: -4px;
+  width: 8px;
+  height: 7px;
+  border-left: 3px solid #5c3e0c;
+  border-right: 3px solid #5c3e0c;
+}
+
+#speech::after {
+  left: calc(var(--tail-x, 20px) - 4px);
+  bottom: -8px;
+  width: 2px;
+  height: 4px;
+  border-left: 3px solid #5c3e0c;
+  border-right: 3px solid #5c3e0c;
+  border-bottom: 3px solid #5c3e0c;
+}
+
+#speech.sticky::before,
+#speech.sticky::after {
+  background: #fff3cf;
+  border-color: #a8700c;
+}
+
+/* ------------------------------------------------------- pomodoro readout */
+
+#progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+  width: 74px;
+  padding: 3px 5px 4px;
+  pointer-events: none;
+  background: #1b1d20;
+  color: #e8e6df;
+  border: 3px solid #3a3f45;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.45);
+  font: 9px/1 "Consolas", "Courier New", monospace;
+  will-change: transform;
+}
+
+#progress.show { display: block; }
+
+.pg-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 3px;
+  letter-spacing: 0.06em;
+}
+
+#pg-mode { color: #ffd63b; }
+#pg-time { font-variant-numeric: tabular-nums; }
+
+#progress.break #pg-mode { color: #6fc98a; }
+#progress.paused #pg-mode { color: #8d8b81; }
+
+.pg-bar {
+  height: 4px;
+  background: #2f3336;
+  border: 1px solid #4a4f53;
+}
+
+#pg-fill {
+  width: 0;
+  height: 100%;
+  background: #ffd63b;
+}
+
+#progress.break #pg-fill { background: #6fc98a; }
+#progress.paused #pg-fill { background: #8d8b81; }
+
+/* ----------------------------------------------------------- context menu */
+
+/*
+ * The backdrop is what makes "click anywhere else to dismiss" work: while the
+ * menu is open the main process hands the whole overlay to us, and this catches
+ * the next press wherever it lands.
+ */
+#menu-backdrop {
+  position: fixed;
+  inset: 0;
+  display: none;
+  pointer-events: auto;
+}
+
+#menu-backdrop.show { display: block; }
+
+#menu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+  min-width: 178px;
+  padding: 4px 0;
+  background: #1b1d20;
+  color: #e8e6df;
+  border: 3px solid #3a3f45;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.5);
+  font: 12px/1.4 "Consolas", "Courier New", monospace;
+  pointer-events: auto;
+}
+
+#menu.show { display: block; }
+
+.menu-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 5px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.menu-item:hover {
+  background: #ffd63b;
+  color: #1b1d20;
+}
+
+.menu-item:hover .menu-hint { color: #6b5510; }
+
+.menu-item.danger:hover {
+  background: #d0524e;
+  color: #fff;
+}
+
+.menu-item.danger:hover .menu-hint { color: #ffd9d7; }
+
+.menu-item.disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.menu-item.disabled:hover {
+  background: transparent;
+  color: #e8e6df;
+}
+
+.menu-hint {
+  color: #8d8b81;
+  font-size: 11px;
+}
+
+.menu-sep {
+  height: 1px;
+  margin: 4px 0;
+  background: #3a3f45;
+}
+
+.menu-header {
+  padding: 5px 10px 2px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffd63b;
+}

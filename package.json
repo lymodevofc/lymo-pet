@@ -1,0 +1,34 @@
+{
+  "name": "lymopet",
+  "version": "1.0.0",
+  "description": "LymoPet - a pixel-art lemon desktop pet that wanders your screen and catches your clipboard",
+  "main": "src/main.js",
+  "author": "Lymo",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.lymo.lymopet",
+    "productName": "LymoPet",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
